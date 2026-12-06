@@ -13,7 +13,10 @@ function execute(url) {
         let author = authorEl ? authorEl.text().trim() : "";
         let descEl = doc.select(".truyen-desc, .entry-content").first();
         let description = descEl ? descEl.html() : "";
-        let ongoing = doc.html().indexOf("Còn tiếp") >= 0 || doc.html().indexOf("Đang ra") >= 0;
+        let metaText = doc.select(".truyen-meta").text();
+        let ongoing = metaText
+            ? metaText.indexOf("hoàn thành") < 0
+            : (doc.html().indexOf("Còn tiếp") >= 0 || doc.html().indexOf("Đang ra") >= 0);
         
         let genres = [];
         doc.select("a[href*='/the-loai/']").forEach(function(el) {
@@ -27,6 +30,16 @@ function execute(url) {
             }
         });
 
+        let comments = [];
+        let commentTitle = doc.select(".ktc-comments .comments-title");
+        if (commentTitle.size() > 0) {
+            comments.push({
+                title: commentTitle.text().replace(/💬/g, "").trim() || "Bình luận",
+                input: String(response.url).split("?")[0].split("#")[0],
+                script: "comments.js"
+            });
+        }
+
         return Response.success({
             name: name,
             cover: cover,
@@ -34,7 +47,8 @@ function execute(url) {
             author: author,
             description: description,
             ongoing: ongoing,
-            genres: genres
+            genres: genres,
+            comments: comments
         });
     }
     return null;

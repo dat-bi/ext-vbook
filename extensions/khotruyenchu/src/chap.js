@@ -15,15 +15,15 @@ function execute(url) {
 
         if (contentEl) {
             // Remove common junk blocks
-            contentEl.select(".story-navigation, .reading-tools-bar, .social-share, .baoloi, .entry-meta, script, style, ins,em, .ads-responsive").remove();
-            
+            contentEl.select(".story-navigation, .reading-tools-bar, .social-share, .baoloi, .entry-meta, script, style, ins,em, .ads-responsive, [aria-hidden=true]").remove();
+
             // Selective removal of watermarks/ads (even nested ones)
-            contentEl.select("div, span, i, a").forEach(function(el) {
+            contentEl.select("div, span, i, a, strong, b").forEach(function(el) {
                 let text = el.text().toLowerCase();
                 let style = String(el.attr("style") || "").toLowerCase();
-                
-                // Remove hidden elements (Site often uses position:absolute left:-9999px or display:none)
-                if (style.indexOf("display:none") >= 0 || style.indexOf("opacity:0") >= 0 || style.indexOf("absolute") >= 0) {
+
+                // Remove hidden elements (position:absolute left:-9999px, clip-path:inset(100%), display:none)
+                if (style.indexOf("display:none") >= 0 || style.indexOf("opacity:0") >= 0 || style.indexOf("absolute") >= 0 || style.indexOf("clip-path") >= 0) {
                     el.remove();
                     return;
                 }

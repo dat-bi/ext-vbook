@@ -2,10 +2,10 @@
   "metadata": {
     "name": "Kho Truyện Chữ",
     "author": "B",
-    "version": 7,
-    "source": "https://khotruyenchu.space/",
+    "version": 8,
+    "source": "https://khotruyenchu.fun/",
     "regexp": "khotruyenchu\\.(.*?)/truyen/.*",
-    "description": "Đọc truyện trên khotruyenchu.space",
+    "description": "Đọc truyện trên khotruyenchu.fun",
     "locale": "vi_VN",
     "language": "javascript",
     "type": "novel"
@@ -24,7 +24,7 @@
       "title": "Tên miền",
       "mode": "input",
       "format": "text",
-      "default": "khotruyenchu.space"
+      "default": "khotruyenchu.fun"
     }
   }
 }

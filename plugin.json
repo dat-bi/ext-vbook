@@ -247,10 +247,10 @@
             "name": "Kho Truyện Chữ",
             "author": "B",
             "path": "https://raw.githubusercontent.com/dat-bi/ext-vbook/main/extensions/khotruyenchu/plugin.zip",
-            "version": 7,
-            "source": "https://khotruyenchu.space/",
+            "version": 8,
+            "source": "https://khotruyenchu.fun/",
             "icon": "https://raw.githubusercontent.com/dat-bi/ext-vbook/main/extensions/khotruyenchu/icon.png",
-            "description": "Đọc truyện trên khotruyenchu.space",
+            "description": "Đọc truyện trên khotruyenchu.fun",
             "type": "novel",
             "locale": "vi_VN"
         },
